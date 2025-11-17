@@ -1,0 +1,10 @@
+INTENT HelloWorld
+  OUTPUT
+    message: string
+
+  CHANNELS
+    - human
+    - agent: DemoAgent
+
+  RULES
+    - set message = "Hello from Navri"

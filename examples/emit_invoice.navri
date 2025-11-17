@@ -1,0 +1,29 @@
+INTENT EmitInvoice
+  INPUT
+    orderId: uuid
+
+  OUTPUT
+    invoiceId: uuid
+    total: money
+
+  STATE
+    retries: int
+
+  EMITS
+    InvoiceEmitted(orderId, invoiceId, total)
+
+  CONSUMES
+    OrderValidated
+    PaymentConfirmed
+
+  CHANNELS
+    - agent: BillingAgent
+    - system: ERP
+    - human
+
+  RULES
+    - validate order exists
+    - load order data
+    - compute invoice total
+    - persist invoice
+    - emit InvoiceEmitted
